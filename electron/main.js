@@ -2,6 +2,11 @@ const { app, BrowserWindow, dialog, Menu, shell } = require('electron');
 const path = require('path');
 const { autoUpdater } = require('electron-updater');
 
+// Use the graphics card, including ones Chromium would otherwise skip.
+app.commandLine.appendSwitch('ignore-gpu-blocklist');
+app.commandLine.appendSwitch('enable-gpu-rasterization');
+app.commandLine.appendSwitch('force_high_performance_gpu');
+
 let win;
 function createWindow() {
   win = new BrowserWindow({
